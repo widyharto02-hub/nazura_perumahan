@@ -94,6 +94,19 @@ class Customer extends Model
         return $this->hasMany(AkadDetail::class, 'id_customer');
     }
 
+    public function updateProgresSetelahSp3k(): void
+    {
+        $sudahAkad = $this->akadDetail()
+            ->where('status', 2)
+            ->whereIn('id_akad', Akad::select('id'))
+            ->exists();
+
+        // SP3K tidak boleh menurunkan progres Akad, Serah Terima, atau pembelian cash.
+        $this->newQuery()->whereKey($this->getKey())
+            ->whereIn('id_status_progres', [1, 2, 4, 7])
+            ->update(['id_status_progres' => $sudahAkad ? 3 : 4]);
+    }
+
     public function piutangs()
     {
         return $this->hasMany(Piutang::class, 'id_customer');

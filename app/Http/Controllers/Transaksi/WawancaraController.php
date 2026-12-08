@@ -300,9 +300,7 @@ class WawancaraController extends Controller
                 'status' => 2,
             ]);
 
-            $wawancara->customer->update([
-                'id_status_progres' => 4,
-            ]);
+            $wawancara->customer->updateProgresSetelahSp3k();
 
             $this->logEdit('Proses Bank SP3K', $id);
 
