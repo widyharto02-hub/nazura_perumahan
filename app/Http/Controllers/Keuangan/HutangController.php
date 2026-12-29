@@ -94,12 +94,16 @@ class HutangController extends Controller
                     }
 
                     if ($permissions['hapus']) {
-                        $btn .= '<form action="' . e($deleteUrl) . '" method="POST" style="display:inline;">
+                        if (! empty($row->id_barang_masuk)) {
+                            $btn .= '<button type="button" class="btn btn-danger btn-xs mx-1" disabled title="Hutang supplier dari barang masuk tidak dapat dihapus">Hapus</button>';
+                        } else {
+                            $btn .= '<form action="' . e($deleteUrl) . '" method="POST" style="display:inline;">
                     ' . csrf_field() . method_field('DELETE') . '
                     <button type="submit" class="delete-button btn btn-danger btn-xs mx-1">
                         Hapus
                     </button>
                     </form>';
+                        }
                     }
                     $btn .= '</div>';
                     return $btn;
@@ -292,6 +296,14 @@ class HutangController extends Controller
         DB::beginTransaction();
         try {
             $data = Hutang::findOrFail($id);
+            if (! empty($data->id_barang_masuk)) {
+                DB::rollBack();
+
+                return response()->json([
+                    'status'  => 'error',
+                    'message' => 'Hutang supplier yang berasal dari barang masuk tidak dapat dihapus.',
+                ], 403);
+            }
             if (! empty($data->lampiran) && file_exists(public_path('assets/keuangan/pemasukan/' . $data->lampiran))) {
                 unlink(public_path('assets/keuangan/pemasukan/' . $data->lampiran));
             }
