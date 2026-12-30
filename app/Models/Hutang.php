@@ -17,7 +17,7 @@ class Hutang extends Model
         'deskripsi',
         'id_bank',
         'id_lokasi',
-        'id_barang_masuk',
+        'id_supplier',
         'nominal',
         'lampiran',
         'status',

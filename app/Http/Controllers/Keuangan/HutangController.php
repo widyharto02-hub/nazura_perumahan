@@ -94,7 +94,7 @@ class HutangController extends Controller
                     }
 
                     if ($permissions['hapus']) {
-                        if (! empty($row->id_barang_masuk)) {
+                        if (! empty($row->id_supplier)) {
                             $btn .= '<button type="button" class="btn btn-danger btn-xs mx-1" disabled title="Hutang supplier dari barang masuk tidak dapat dihapus">Hapus</button>';
                         } else {
                             $btn .= '<form action="' . e($deleteUrl) . '" method="POST" style="display:inline;">
@@ -296,7 +296,7 @@ class HutangController extends Controller
         DB::beginTransaction();
         try {
             $data = Hutang::findOrFail($id);
-            if (! empty($data->id_barang_masuk)) {
+            if (! empty($data->id_supplier)) {
                 DB::rollBack();
 
                 return response()->json([
